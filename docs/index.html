@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>TaoGuard Subnet Kit — Offline Bittensor Yuma, Synapse &amp; SS58 Workbench</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M16 18h32v7H36v23h-8V25H16z' fill='%2322d3ee'/%3E%3Ccircle cx='46' cy='45' r='6' fill='%2334d399'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">τ</div>
+          <div class="brand-text">
+            <h1>TaoGuard Subnet Kit</h1>
+            <p class="subtitle">Offline Strict-CSP Bittensor Yuma Consensus, Synapse Security &amp; SS58 Workbench</p>
+          </div>
+        </div>
+        <div class="badge-strip" aria-label="Runtime security properties">
+          <span class="pill pill-cyan">Zero Dependencies</span>
+          <span class="pill pill-emerald">Strict CSP · Offline</span>
+          <span class="pill pill-slate">BigInt Yuma + Blake2b</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <nav class="tab-nav" role="tablist" aria-label="TaoGuard Workbench Labs">
+        <button
+          id="tab-btn-yuma"
+          class="tab-btn is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-yuma"
+          data-tab="yuma"
+          type="button"
+        >
+          1. Yuma Consensus &amp; Weight-Copying Lab
+        </button>
+        <button
+          id="tab-btn-audit"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-audit"
+          data-tab="audit"
+          type="button"
+        >
+          2. Synapse &amp; Subnet Code Auditor
+        </button>
+        <button
+          id="tab-btn-ss58"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-ss58"
+          data-tab="ss58"
+          type="button"
+        >
+          3. SS58 Hotkey &amp; Commit-Reveal
+        </button>
+      </nav>
+
+      <!-- TAB 1: YUMA CONSENSUS & WEIGHT-COPYING LAB -->
+      <section id="panel-yuma" class="lab-panel" role="tabpanel" aria-labelledby="tab-btn-yuma">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Subnet Epoch Scenario Presets</h2>
+              <p class="muted">
+                Simulate Bittensor Yuma Consensus clipping (<code>W_clip</code>, stake-weighted <code>C_j</code>, EMA/Liquid-Alpha bonds, dTAO 18/41/41 emissions) and multi-epoch weight-copying detection.
+              </p>
+            </div>
+          </div>
+
+          <div class="preset-grid" id="yuma-preset-buttons">
+            <button type="button" class="preset-btn is-selected" data-yuma-preset="healthy">
+              <span class="preset-title">Healthy Balanced Subnet</span>
+              <span class="preset-sub">5 independent validators · 0 anomalies</span>
+            </button>
+            <button type="button" class="preset-btn" data-yuma-preset="weight_copying_cartel">
+              <span class="preset-title">Weight-Copying Cartel</span>
+              <span class="preset-sub">Lag-1 copiers + clone cluster + dust spam</span>
+            </button>
+            <button type="button" class="preset-btn" data-yuma-preset="single_whale_collusion">
+              <span class="preset-title">Single-Whale Collusion</span>
+              <span class="preset-sub">54% stake whale capturing consensus</span>
+            </button>
+            <button type="button" class="preset-btn" data-yuma-preset="bond_oscillation_attack">
+              <span class="preset-title">Bond-Oscillation Attack</span>
+              <span class="preset-sub">Epoch flip-flopping + Liquid Alpha</span>
+            </button>
+          </div>
+
+          <p id="yuma-scenario-desc" class="scenario-desc"></p>
+
+          <div class="controls-grid">
+            <label class="control-field">
+              <span>Consensus Clip Threshold (κ): <strong id="val-kappa">0.50</strong></span>
+              <input id="ctrl-kappa" type="range" min="0.10" max="0.90" step="0.05" value="0.50" />
+            </label>
+            <label class="control-field">
+              <span>Bond EMA Retention (α): <strong id="val-ema">0.90</strong></span>
+              <input id="ctrl-ema" type="range" min="0.10" max="0.95" step="0.05" value="0.90" />
+            </label>
+            <label class="control-field">
+              <span>Out-of-Consensus Bond Penalty: <strong id="val-penalty">0.00</strong></span>
+              <input id="ctrl-penalty" type="range" min="0.00" max="1.00" step="0.05" value="0.00" />
+            </label>
+            <label class="control-field">
+              <span>Epoch Emission (TAO)</span>
+              <input id="ctrl-emission" type="number" min="1" max="100000" step="1" value="100" />
+            </label>
+            <label class="control-toggle">
+              <input id="ctrl-liquid-alpha" type="checkbox" />
+              <span>Enable Liquid Alpha EMA</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="yuma-kpis">
+          <div class="kpi-card">
+            <span class="kpi-label">Integrity Verdict</span>
+            <span id="kpi-verdict" class="kpi-value verdict-badge verdict-healthy">HEALTHY</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Integrity Score</span>
+            <span id="kpi-score" class="kpi-value">100 / 100</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Anomalies Detected</span>
+            <span id="kpi-anomalies" class="kpi-value">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Emission Conservation</span>
+            <span id="kpi-conservation" class="kpi-value">PASS (Δ 0.000 TAO)</span>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <h3>Miner Pre-Rank vs Consensus Clip &amp; Incentive</h3>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="swatch swatch-slate"></i>Pre-Rank P_j</span>
+              <span class="legend-item"><i class="swatch swatch-amber"></i>Consensus C_j</span>
+              <span class="legend-item"><i class="swatch swatch-cyan"></i>Final Incentive I_j</span>
+            </div>
+            <div id="chart-miners" class="svg-host"></div>
+          </div>
+
+          <div class="card">
+            <h3>Validator Stake Share, Trust &amp; Dividend Share</h3>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="swatch swatch-slate"></i>Stake Share</span>
+              <span class="legend-item"><i class="swatch swatch-emerald"></i>Validator Trust T_v</span>
+              <span class="legend-item"><i class="swatch swatch-violet"></i>Dividend Share D_i</span>
+            </div>
+            <div id="chart-validators" class="svg-host"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Weight-Copying &amp; Collusion Anomaly Findings</h3>
+          <div id="yuma-anomalies-list" class="findings-list"></div>
+        </div>
+
+        <div class="two-col-tables">
+          <div class="card">
+            <h3>Latest Epoch Miner Emissions (41% Pool)</h3>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>UID</th>
+                    <th>Miner</th>
+                    <th>Pre-Rank</th>
+                    <th>Consensus C_j</th>
+                    <th>Incentive</th>
+                    <th>TAO</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-miners"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Latest Epoch Validator Dividends (41% Pool)</h3>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>UID</th>
+                    <th>Validator</th>
+                    <th>Stake %</th>
+                    <th>Trust T_v</th>
+                    <th>Dividend</th>
+                    <th>TAO</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-validators"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card receipt-card">
+          <div class="receipt-header">
+            <div>
+              <h3>Deterministic Cryptographic Receipt (SHA-256)</h3>
+              <p class="muted">Reproducible digest of Yuma parameters, epoch matrices, invariants, and anomaly verdict.</p>
+            </div>
+            <button id="btn-copy-yuma-receipt" type="button" class="action-btn">Copy Receipt JSON</button>
+          </div>
+          <code id="yuma-receipt-hash" class="hash-box">Computing SHA-256...</code>
+        </div>
+      </section>
+
+      <!-- TAB 2: SYNAPSE & SUBNET CODE AUDITOR -->
+      <section id="panel-audit" class="lab-panel is-hidden" role="tabpanel" aria-labelledby="tab-btn-audit">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Synapse &amp; Axon Security Auditor</h2>
+              <p class="muted">
+                Static protocol contract &amp; security audit for Bittensor Python/TS subnets: detects hardcoded mnemonics, unsafe <code>pickle</code>/<code>torch.load</code>, missing <code>blacklist_fn</code>/<code>priority_fn</code>, unbounded Synapse OOM fields, invalid Blake2b-512 SS58 literals, and unvalidated weight submissions.
+              </p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <button type="button" id="btn-preset-vuln" class="action-btn action-danger">Load Vulnerable Subnet</button>
+            <button type="button" id="btn-preset-hardened" class="action-btn action-emerald">Load Hardened Subnet (0 FP)</button>
+            <button type="button" id="btn-run-audit" class="action-btn action-primary">Run Security Audit</button>
+          </div>
+
+          <label class="editor-label" for="audit-code-input">Subnet Source Code (Python / TypeScript)</label>
+          <textarea id="audit-code-input" class="code-editor" rows="16" spellcheck="false"></textarea>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Audit Verdict</span>
+            <span id="audit-verdict" class="kpi-value verdict-badge verdict-critical">FAIL</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Security Grade</span>
+            <span id="audit-grade" class="kpi-value">F (0 / 100)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Critical / High</span>
+            <span id="audit-ch" class="kpi-value">0 / 0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Medium / Low</span>
+            <span id="audit-ml" class="kpi-value">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Security &amp; Protocol Findings</h3>
+          <div id="audit-findings-list" class="findings-list"></div>
+        </div>
+
+        <div class="card receipt-card">
+          <div class="receipt-header">
+            <div>
+              <h3>Audit Verification Receipt (SHA-256)</h3>
+              <p class="muted">Deterministic fingerprint of audited source and findings report.</p>
+            </div>
+            <button id="btn-copy-audit-receipt" type="button" class="action-btn">Copy Audit JSON</button>
+          </div>
+          <code id="audit-receipt-hash" class="hash-box">Computing SHA-256...</code>
+        </div>
+      </section>
+
+      <!-- TAB 3: SS58 HOTKEY & EPOCH COMMIT-REVEAL CALCULATOR -->
+      <section id="panel-ss58" class="lab-panel is-hidden" role="tabpanel" aria-labelledby="tab-btn-ss58">
+        <div class="card">
+          <h2>SS58 Hotkey &amp; Coldkey Validator (RFC 7693 Blake2b-512)</h2>
+          <p class="muted">
+            Verify Base58 decoding, Substrate/Bittensor prefix 42 compliance, 32-byte AccountId extraction, and cryptographic 2-byte Blake2b-512 checksum offline.
+          </p>
+
+          <div class="toolbar" id="ss58-preset-buttons">
+            <button type="button" class="action-btn" data-ss58-preset="validBittensor">Valid Bittensor (42)</button>
+            <button type="button" class="action-btn" data-ss58-preset="substrateAlice">Substrate Alice (42)</button>
+            <button type="button" class="action-btn" data-ss58-preset="corruptedChecksum">Corrupted Checksum</button>
+            <button type="button" class="action-btn" data-ss58-preset="polkadotPrefix0">Polkadot Prefix (0)</button>
+          </div>
+
+          <div class="form-row">
+            <label class="input-group grow">
+              <span>SS58 Address</span>
+              <input id="ss58-input" type="text" class="text-input mono" autocomplete="off" />
+            </label>
+            <label class="input-group narrow">
+              <span>Expected Prefix</span>
+              <input id="ss58-prefix-input" type="number" class="text-input" value="42" min="0" max="16383" />
+            </label>
+          </div>
+
+          <div id="ss58-result-box" class="result-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2>Subtensor Epoch Tempo &amp; Commit-Reveal v2 Calculator</h2>
+          <p class="muted">
+            Compute exact Subtensor tempo cadence (<code>tempo + 1</code>), reveal window unlock block, ETA, quantized <code>u16</code> weights, and deterministic Blake2b-256 weight commitment hash.
+          </p>
+
+          <div class="controls-grid">
+            <label class="input-group">
+              <span>NetUID</span>
+              <input id="cr-netuid" type="number" class="text-input" value="1" min="0" max="1024" />
+            </label>
+            <label class="input-group">
+              <span>Current Block</span>
+              <input id="cr-block" type="number" class="text-input" value="4500120" min="0" />
+            </label>
+            <label class="input-group">
+              <span>Subnet Tempo (blocks)</span>
+              <input id="cr-tempo" type="number" class="text-input" value="360" min="1" />
+            </label>
+            <label class="input-group">
+              <span>Reveal Period (epochs)</span>
+              <input id="cr-reveal-epochs" type="number" class="text-input" value="1" min="1" max="20" />
+            </label>
+          </div>
+
+          <div class="controls-grid">
+            <label class="input-group">
+              <span>Validator Hotkey (SS58)</span>
+              <input id="cr-hotkey" type="text" class="text-input mono" />
+            </label>
+            <label class="input-group">
+              <span>Miner UIDs (comma-separated)</span>
+              <input id="cr-uids" type="text" class="text-input mono" value="100,101,102,103" />
+            </label>
+            <label class="input-group">
+              <span>Weights (0..1 or u16)</span>
+              <input id="cr-weights" type="text" class="text-input mono" value="0.42,0.28,0.18,0.12" />
+            </label>
+            <label class="input-group">
+              <span>Salt Vector (u16 ints)</span>
+              <input id="cr-salt" type="text" class="text-input mono" value="1337,4242,9001" />
+            </label>
+          </div>
+
+          <div id="cr-result-box" class="result-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>TaoGuard Subnet Kit v1.0.0 · MIT License · Zero External Dependencies</span>
+        <span id="bundle-parity-tag" class="mono muted">Core Engine Loaded</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

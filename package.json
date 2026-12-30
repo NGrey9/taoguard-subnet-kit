@@ -1,0 +1,54 @@
+{
+  "name": "taoguard-subnet-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency Bittensor Subnet Testing, Security, Yuma Consensus & Weight-Integrity DevKit (CLI, Loopback Mock Subtensor/Axon Harness, stdio MCP Server & Offline Strict-CSP Workbench).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nguyen Thanh Nhan <nguyennhanqng123@gmail.com>",
+  "homepage": "https://ngrey9.github.io/taoguard-subnet-kit/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NGrey9/taoguard-subnet-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NGrey9/taoguard-subnet-kit/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./yuma": "./src/yuma.mjs",
+    "./synapse-audit": "./src/synapse-audit.mjs",
+    "./mock-subtensor": "./src/mock-subtensor.mjs",
+    "./crypto-ss58": "./src/crypto-ss58.mjs",
+    "./mcp-server": "./src/mcp-server.mjs",
+    "./presets": "./src/presets.mjs"
+  },
+  "bin": {
+    "taoguard": "./bin/taoguard.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build:docs": "node scripts/build-docs-bundle.mjs",
+    "verify:docs": "node scripts/build-docs-bundle.mjs --check",
+    "mcp": "node bin/taoguard.mjs mcp",
+    "demo": "node bin/taoguard.mjs demo"
+  },
+  "keywords": [
+    "bittensor",
+    "tao",
+    "subnet",
+    "yuma-consensus",
+    "weight-copying",
+    "synapse",
+    "axon",
+    "subtensor",
+    "ss58",
+    "mcp",
+    "security",
+    "devtools"
+  ],
+  "dependencies": {}
+}

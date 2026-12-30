@@ -1,0 +1,48 @@
+{
+  "params": {
+    "kappa": 0.5,
+    "bondsMovingAvg": 0.9,
+    "bondsPenalty": 0.1,
+    "emissionTao": 100
+  },
+  "epochs": [
+    {
+      "epoch": 501,
+      "validators": [
+        { "uid": 0, "name": "val-honest-1", "stake": 30000 },
+        { "uid": 1, "name": "val-honest-2", "stake": 25000 },
+        { "uid": 2, "name": "val-lag-copier", "stake": 20000 }
+      ],
+      "miners": [
+        { "uid": 10, "name": "miner-a" },
+        { "uid": 11, "name": "miner-b" },
+        { "uid": 12, "name": "miner-c" },
+        { "uid": 13, "name": "miner-d" }
+      ],
+      "weights": [
+        [0.55, 0.25, 0.12, 0.08],
+        [0.50, 0.28, 0.14, 0.08],
+        [0.25, 0.25, 0.25, 0.25]
+      ]
+    },
+    {
+      "epoch": 502,
+      "validators": [
+        { "uid": 0, "name": "val-honest-1", "stake": 30000 },
+        { "uid": 1, "name": "val-honest-2", "stake": 25000 },
+        { "uid": 2, "name": "val-lag-copier", "stake": 20000 }
+      ],
+      "miners": [
+        { "uid": 10, "name": "miner-a" },
+        { "uid": 11, "name": "miner-b" },
+        { "uid": 12, "name": "miner-c" },
+        { "uid": 13, "name": "miner-d" }
+      ],
+      "weights": [
+        [0.15, 0.58, 0.17, 0.10],
+        [0.18, 0.54, 0.18, 0.10],
+        [0.55, 0.25, 0.12, 0.08]
+      ]
+    }
+  ]
+}
