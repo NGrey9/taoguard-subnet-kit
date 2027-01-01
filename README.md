@@ -1,5 +1,7 @@
 # TaoGuard Subnet Kit (`taoguard-subnet-kit`)
 
+[![CI](https://github.com/NGrey9/taoguard-subnet-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/NGrey9/taoguard-subnet-kit/actions/workflows/ci.yml)
+
 > **Zero-Dependency Bittensor Subnet Testing, Security, Yuma Consensus & Weight-Integrity DevKit**
 >
 > Deterministic BigInt Yuma Consensus Simulator · Weight-Copying & Collusion Detector · Synapse/Axon Static & Wire Auditor · Zero-Cost Loopback Mock Subtensor/Axon CI Harness · Native Read-Only `stdio` MCP Server · Offline Strict-CSP Workbench
@@ -7,6 +9,7 @@
 Built for the **2026 Bittensor Global Hackathon (Track 2: Developer Tools & Infrastructure)** — 100% net-new open-source MIT code with `"dependencies": {}` (Node.js 22+/24 ESM + optional Python 3 standard-library AST hook).
 
 - **Live Interactive Workbench (GitHub Pages):** https://ngrey9.github.io/taoguard-subnet-kit/
+- **Demo Video (YouTube):** https://youtu.be/22XZh3ggfKk
 - **Source Repository:** https://github.com/NGrey9/taoguard-subnet-kit
 
 ---

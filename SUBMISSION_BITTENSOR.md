@@ -12,6 +12,7 @@
 - **License:** MIT (Open Source)
 - **GitHub Repository:** https://github.com/NGrey9/taoguard-subnet-kit
 - **Live Interactive Workbench (GitHub Pages):** https://ngrey9.github.io/taoguard-subnet-kit/
+- **Public Demo Video (YouTube):** https://youtu.be/22XZh3ggfKk
 - **Originality Disclosure:** 100% net-new codebase created exclusively during the 2026 Bittensor Global Hackathon (no pre-existing project or prior hackathon awards).
 - **Testnet NetUID:** N/A — Track 2 Developer Tools & Infrastructure submission (Testnet NetUID applies only to Track 1: Build a Subnet). TaoGuard instead provides an instant zero-cost local loopback Mock Subtensor + Axon CI harness (`127.0.0.1:0`) and live interactive GitHub Pages Workbench.
 
